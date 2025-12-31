@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday PRIZLEEL KAUR 🌌✨</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    color: #fff;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* COUNTDOWN PAGE */
+#countdownPage {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    position: relative;
+    z-index: 3;
+    color: #ff69b4;
+    background: linear-gradient(135deg, #ffe0e0, #fff0f5, #f0e0ff);
+    background-size: 600% 600%;
+    animation: gradientShift 20s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+#countdown {
+    font-size: 6rem;
+    font-family: 'Pacifico', cursive;
+    animation: pulse 1s infinite alternate;
+    text-shadow: 0 0 10px #fff, 0 0 20px #ffc0cb, 0 0 30px #ffb6c1;
+    margin-top: 20px;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.2); }
+}
+
+#surpriseText {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    margin-bottom: 30px;
+    animation: floatText 2s ease-in-out infinite alternate;
+}
+
+@keyframes floatText {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-15px); }
+}
+
+/* CONFETTI */
+.confetti {
+    position: fixed;
+    top: 0;
+    width: 10px;
+    height: 10px;
+    background-color: pink;
+    opacity: 0.8;
+    pointer-events: none;
+    z-index: 4;
+    border-radius: 50%;
+}
+
+/* SPARKLES */
+.sparkle {
+    position: absolute;
+    font-size: 1.2rem;
+    color: #fff;
+    pointer-events: none;
+    opacity: 0.8;
+    animation: sparkleAnim 1.5s ease-in-out forwards;
+}
+
+@keyframes sparkleAnim {
+    0% { transform: translate(0,0) scale(0.5); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(1.2); opacity: 0; }
+}
+
+/* BIRTHDAY PAGE */
+#birthdayPage {
+    display: none;
+    padding: 60px 20px;
+    position: relative;
+    z-index: 3;
+}
+
+/* SOFT GLOWING NAME */
+.glow-name {
+    font-family: 'Pacifico', cursive;
+    font-size: 4rem;
+    font-weight: bold;
+    animation: softGlow 3s infinite alternate;
+    margin-bottom: 30px;
+    color: #ff69b4;
+}
+
+@keyframes softGlow {
+    0% { text-shadow: 0 0 5px #fff, 0 0 15px #ffc0cb, 0 0 25px #ffb6c1; }
+    100% { text-shadow: 0 0 15px #fff, 0 0 30px #ffc0cb, 0 0 50px #ffb6c1; }
+}
+
+/* MESSAGE */
+.message {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: #333;
+    background: rgba(255, 240, 245, 0.7);
+    padding: 30px;
+    border-radius: 20px;
+    margin: 30px auto;
+    max-width: 700px;
+    opacity: 0;
+    animation: fadeIn 2.5s forwards;
+    box-shadow: 0 0 20px rgba(255,182,193,0.4);
+}
+
+@keyframes fadeIn { to { opacity: 1; } }
+
+/* PHOTO SLIDESHOW */
+.slideshow-container {
+    position: relative;
+    max-width: 600px;
+    margin: 40px auto;
+}
+
+.slides {
+    display: none;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(255,182,193,0.5);
+    width: 100%;
+}
+
+.caption {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #333;
+    margin-top: 10px;
+}
+
+/* BUTTON */
+button {
+    padding: 15px 30px;
+    font-size: 1.3rem;
+    border: none;
+    border-radius: 35px;
+    background: #ff69b4;
+    color: white;
+    cursor: pointer;
+    margin-top: 25px;
+}
+
+button:hover { background: #ff1493; }
+
+/* FIREWORKS CANVAS */
+canvas { position: fixed; top: 0; left: 0; z-index: 1; }
+
+/* FLOATING HEARTS AND STARS */
+.floating {
+    position: fixed;
+    bottom: -50px;
+    font-size: 2rem;
+    animation: float 12s linear infinite, glow 3s ease-in-out infinite alternate;
+    opacity: 0.8;
+}
+
+@keyframes float { to { transform: translateY(-120vh); } }
+
+@keyframes glow {
+    0% { text-shadow: 0 0 5px #fff, 0 0 10px #ffb6c1; }
+    50% { text-shadow: 0 0 10px #fff, 0 0 20px #ff69b4; }
+    100% { text-shadow: 0 0 5px #fff, 0 0 10px #ffb6c1; }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .glow-name { font-size: 3rem; }
+    .message { font-size: 1.3rem; padding: 20px; }
+    .caption { font-size: 1rem; }
+    button { font-size: 1.1rem; padding: 12px 25px; }
+    #countdown { font-size: 4rem; }
+    #surpriseText { font-size: 1.5rem; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- COUNTDOWN PAGE -->
+<div id="countdownPage">
+    <div id="surpriseText">🎁 Surprise Coming Soon 🎁</div>
+    <div id="countdown">5</div>
+</div>
+
+<!-- BIRTHDAY PAGE -->
+<div id="birthdayPage">
+    <div class="glow-name">💗 TANNU 💗</div>
+    <div class="message">
+        Happy Birthday, TANNU! 💕<br>
+        Thank you for being the most amazing friend.<br>
+        You make every day brighter and every moment unforgettable.<br>
+        I hope your day is as beautiful and special as you are! 🌸✨
+    </div>
+
+    <!-- PHOTO SLIDESHOW -->
+    <div class="slideshow-container">
+        <img class="slides" src="images/photo1.jpg" alt="">
+        <div class="caption">Always smiling 😊</div>
+        <img class="slides" src="images/photo2.jpg" alt="">
+        <div class="caption">Best moments together 💕</div>
+        <img class="slides" src="images/photo3.jpg" alt="">
+        <div class="caption">Unforgettable memories 🌸</div>
+    </div>
+
+    <button onclick="startFireworks()">More Fireworks 💗</button>
+</div>
+
+<!-- CANVAS FOR FIREWORKS AND TWINKLING STARS -->
+<canvas id="fireworks"></canvas>
+
+<script>
+/* COUNTDOWN */
+let count = 5;
+const countdownEl = document.getElementById("countdown");
+const countdownPage = document.getElementById("countdownPage");
+const birthdayPage = document.getElementById("birthdayPage");
+
+const timer = setInterval(() => {
+    count--;
+    countdownEl.textContent = count;
+    createConfetti();
+    createSparkles();
+    if (count === 0) {
+        clearInterval(timer);
+        triggerBirthdayTransition();
+    }
+}, 1000);
+
+/* CONFETTI */
+function createConfetti() {
+    for(let i=0;i<5;i++){
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random()*100 + "vw";
+        c.style.backgroundColor = `hsl(${Math.random()*360},70%,80%)`;
+        document.body.appendChild(c);
+        let fallDuration = Math.random()*3+2;
+        c.animate([{ transform: `translateY(0px) rotate(0deg)` },
+                   { transform: `translateY(120vh) rotate(${Math.random()*360}deg)` }], 
+                  { duration: fallDuration*1000 });
+        setTimeout(()=>c.remove(), fallDuration*1000);
+    }
+}
+
+/* SPARKLES */
+function createSparkles() {
+    for (let i = 0; i < 8; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        sparkle.textContent = '✨';
+        const rect = countdownEl.getBoundingClientRect();
+        sparkle.style.left = rect.left + Math.random() * rect.width + 'px';
+        sparkle.style.top = rect.top + Math.random() * rect.height + 'px';
+        sparkle.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
+        sparkle.style.setProperty('--dy', (Math.random() * -60 - 20) + 'px');
+        document.body.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 1500);
+    }
+}
+
+/* TRANSITION FUNCTION */
+function triggerBirthdayTransition() {
+    for(let i=0;i<8;i++){
+        setTimeout(()=>explodeHeart(Math.random()*canvas.width, Math.random()*canvas.height/2), i*300);
+    }
+    for(let i=0;i<100;i++){
+        setTimeout(createConfetti, i*20);
+    }
+    setTimeout(()=>{
+        countdownPage.style.display = "none";
+        birthdayPage.style.display = "block";
+        startFloating();
+        startSlideshow();
+        startFireworks();
+    }, 2500);
+}
+
+/* FLOATING HEARTS AND STARS */
+function startFloating() {
+    setInterval(() => {
+        const f = document.createElement("div");
+        f.className = "floating";
+        f.textContent = Math.random() > 0.5 ? "💖" : "✨";
+        f.style.left = Math.random() * 100 + "vw";
+        f.style.fontSize = (Math.random() * 2 + 1.5) + "rem";
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 12000);
+    }, 400);
+}
+
+/* PHOTO SLIDESHOW */
+let slideIndex = 0;
+function startSlideshow() {
+    const slides = document.getElementsByClassName("slides");
+    const captions = document.getElementsByClassName("caption");
+    for (let i = 0; i < slides.length; i++) slides[i].style.display = "none";
+    slideIndex++;
+    if (slideIndex > slides.length) slideIndex = 1;
+    slides[slideIndex - 1].style.display = "block";
+    if (captions[slideIndex - 1]) captions[slideIndex - 1].style.display = "block";
+    setTimeout(startSlideshow, 3000);
+}
+
+/* FIREWORKS CANVAS */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const stars = [];
+for(let i=0;i<150;i++){
+    stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.5+0.5,opacity:Math.random()});
+}
+
+function drawStars(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    stars.forEach(s=>{
+        ctx.beginPath();
+        ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+        ctx.fillStyle=`rgba(255,255,255,${s.opacity})`;
+        ctx.fill();
+        s.opacity += (Math.random()*0.02-0.01);
+        if(s.opacity>1)s.opacity=1;
+        if(s.opacity<0.1)s.opacity=0.1;
+    });
+    requestAnimationFrame(drawStars);
+}
+drawStars();
+
+function startFireworks(){
+    for(let i=0;i<6;i++){
+        setTimeout(()=>explodeHeart(Math.random()*canvas.width,Math.random()*canvas.height/2),i*400);
+    }
+}
+
+function explodeHeart(x,y){
+    for(let i=0;i<35;i++){
+        const angle=Math.random()*Math.PI*2;
+        const speed=Math.random()*4+2;
+        let px=x, py=y;
+        const vx=Math.cos(angle)*speed;
+        const vy=Math.sin(angle)*speed;
+        const color=`hsl(${Math.random()*360},70%,70%)`;
+        let life=50;
+        function animate(){
+            if(life--<=0)return;
+            ctx.fillStyle=color;
+            ctx.beginPath();
+            ctx.arc(px,py,3,0,Math.PI*2);
+            ctx.fill();
+            px+=vx; py+=vy;
+            requestAnimationFrame(animate);
+        }
+        animate();
+    }
+
+    for(let i=0;i<10;i++){
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        sparkle.textContent = '✨';
+        sparkle.style.left = x + 'px';
+        sparkle.style.top = y + 'px';
+        sparkle.style.setProperty('--dx', (Math.random()*100-50)+'px');
+        sparkle.style.setProperty('--dy', (Math.random()*-100-50)+'px');
+        document.body.appendChild(sparkle);
+        setTimeout(()=>sparkle.remove(), 2000);
+    }
+}
+
+window.onresize=()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+</script>
+
+</body>
+</html>
